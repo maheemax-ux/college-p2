@@ -1,0 +1,17 @@
+case_id,image_path,split,label,gestational_age_weeks,plane,quality,source,reviewer_id,notes
+train_normal_001,dataset/train/normal/normal_001.png,train,normal,,,synthetic,placeholder,,Replace with real metadata
+train_normal_002,dataset/train/normal/normal_002.png,train,normal,,,synthetic,placeholder,,Replace with real metadata
+train_normal_003,dataset/train/normal/normal_003.png,train,normal,,,synthetic,placeholder,,Replace with real metadata
+train_normal_004,dataset/train/normal/normal_004.png,train,normal,,,synthetic,placeholder,,Replace with real metadata
+train_abnormal_001,dataset/train/abnormal/abnormal_001.png,train,abnormal,,,synthetic,placeholder,,Replace with real metadata
+train_abnormal_002,dataset/train/abnormal/abnormal_002.png,train,abnormal,,,synthetic,placeholder,,Replace with real metadata
+train_abnormal_003,dataset/train/abnormal/abnormal_003.png,train,abnormal,,,synthetic,placeholder,,Replace with real metadata
+train_abnormal_004,dataset/train/abnormal/abnormal_004.png,train,abnormal,,,synthetic,placeholder,,Replace with real metadata
+val_normal_001,dataset/val/normal/normal_001.png,val,normal,,,synthetic,placeholder,,Replace with real metadata
+val_normal_002,dataset/val/normal/normal_002.png,val,normal,,,synthetic,placeholder,,Replace with real metadata
+val_abnormal_001,dataset/val/abnormal/abnormal_001.png,val,abnormal,,,synthetic,placeholder,,Replace with real metadata
+val_abnormal_002,dataset/val/abnormal/abnormal_002.png,val,abnormal,,,synthetic,placeholder,,Replace with real metadata
+test_normal_001,dataset/test/normal/normal_001.png,test,normal,,,synthetic,placeholder,,Replace with real metadata
+test_normal_002,dataset/test/normal/normal_002.png,test,normal,,,synthetic,placeholder,,Replace with real metadata
+test_abnormal_001,dataset/test/abnormal/abnormal_001.png,test,abnormal,,,synthetic,placeholder,,Replace with real metadata
+test_abnormal_002,dataset/test/abnormal/abnormal_002.png,test,abnormal,,,synthetic,placeholder,,Replace with real metadata

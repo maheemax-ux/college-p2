@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetal Ultrasound Screening</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Fetal Ultrasound Screening using ViT + LLM</h1>
+        <p class="sub">
+            Upload an ultrasound image to classify it as <strong>normal</strong> or <strong>abnormal</strong>,
+            then generate a cautious explanation.
+        </p>
+
+        {% if error %}
+        <div class="card error">
+            <h3>Model error</h3>
+            <p>{{ error }}</p>
+            <p>Train the model first with <code>python train_vit.py</code>.</p>
+        </div>
+        {% endif %}
+
+        <div class="card">
+            <form action="/analyze" method="post" enctype="multipart/form-data">
+                <label>Upload image</label>
+                <input type="file" name="image" accept="image/*" required>
+
+                <label>Question</label>
+                <input
+                    type="text"
+                    name="question"
+                    value="Explain the fetus screening result."
+                    placeholder="Ask something about the uploaded scan"
+                    required
+                >
+
+                <button type="submit">Analyze</button>
+            </form>
+        </div>
+
+        {% if result %}
+        <div class="card">
+            <h2>Result</h2>
+            <p><strong>File:</strong> {{ result.filename }}</p>
+            <p><strong>Question:</strong> {{ result.question }}</p>
+            <p><strong>Prediction:</strong> {{ result.prediction }}</p>
+            <p><strong>Confidence:</strong> {{ result.confidence }}</p>
+
+            <div class="prob-box">
+                <h3>Class probabilities</h3>
+                <ul>
+                    {% for key, value in result.probabilities.items() %}
+                    <li><strong>{{ key }}</strong>: {{ value }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="explanation">
+                <h3>LLM Explanation</h3>
+                <p>{{ result.explanation }}</p>
+            </div>
+
+            <div class="warning">
+                {{ result.disclaimer }}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
